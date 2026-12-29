@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest an improvement for Vistokrat Preferans
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - mobile (Flutter / Android)
+        - engine (Rust rules / bots)
+        - server (Go / Docker)
+        - workspace / CI / docs
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or goal
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution and acceptance criteria
+    validations:
+      required: true
