@@ -1,32 +1,37 @@
-<p align="center">
-  <img src="./vistokrat-banner.png" alt="Vistokrat: Preferans Card Game (Offline &amp; Online)" width="100%" />
-</p>
+<p align="center"><img src="./table.svg" width="100%" alt="Vistokrat · Preferans for Android"></p>
 
-<h3 align="center">Classic Preferans for Android: Play Offline with Bots or Online with Friends</h3>
+<p align="center"><b>English</b> · <a href="./README.ru.md">Русский</a></p>
 
-<p align="center">
-  Fair offline bots · Room-based online multiplayer · Five classic conventions · Formally verified Rust engine
-</p>
-
----
-
-**Vistokrat** is an Android **Preferans** project built around a deterministic Rust rules engine. It focuses on responsive offline play against fair bots and room-based online multiplayer over the network, backed by formally verified scoring.
-
-## Game Modes
-
-- **Offline Play with Bots:** Play solo anytime with 4 bot difficulty tiers (with a strict observation boundary so hidden cards never cross to bots), 5 classic conventions (**Sochi**, **Leningrad / Peter**, **Rostov**, **Nova Kakhovka**, and **Gdańsk**), configurable house agreements (Stalingrad, ten-check, blind bidding, all-pass progression, escapes, two-player **Hussar** with or without a dummy), plus an interactive 10-step onboarding course, 5-scenario quiz, trick puzzles, and post-deal *"Try another line"* replay.
-- **Online Multiplayer (In Active Development):** Room-based network tables for 2-6 players with invite codes, powered by a Go room server and the same server-authoritative Rust engine for move validation and scoring.
-- **Play Nearby (Bluetooth) & Live-Table Secretary:** Local Bluetooth tables for 2-6 Android phones without internet access (including an optional peek/catch mode), pass-and-play on a single device, and a **Secretary** ledger for scoring physical card games with preview, cascading edits, and mid-session rule switches.
-
-## Architecture & Verification
-
-| Layer | Stack |
-| --- | --- |
-| **Client** | Flutter / Dart, custom GLSL shaders (`felt`, `card_glint`), Kotlin Android bridge (Bluetooth RFCOMM & low-latency table audio) |
-| **Rules & Scoring Engine** | Rust via `flutter_rust_bridge`, atomic SQLite storage, exact half-point and `1/120`-whist dual-formula settlement |
-| **Online Server (WIP)** | Go room & session server coordinating authoritative Rust game state |
-| **Formal & Automated Checks** | Lean 4, Verus, TLA+ (TLC), Z3, `proptest`, `cargo-fuzz`, Rust, Go & Flutter test suites |
+**A game of Preferans, wherever the table is.** Learn your first trick with hints, play against bots, or meet friends over Bluetooth. If you have a deck of real cards, the phone can keep score.
 
 <p align="center">
-  <sub>Classic rules · Fair bots · Online &amp; offline play · Formally verified scoring</sub>
+  <a href="https://github.com/Vistokrat/mobile/releases/latest"><b>Download Android APK (Latest)</b></a>
+  &nbsp; · &nbsp; <a href="https://github.com/Vistokrat/mobile/blob/main/HOWTOINSTALL.md">Install guide</a>
+  &nbsp; · &nbsp; <a href="https://github.com/Vistokrat/workspace">Workspace</a>
+  &nbsp; · &nbsp; <a href="https://github.com/Vistokrat/mobile/blob/main/CHANGELOG.md">Changelog</a>
 </p>
+
+<p align="center">
+  <img src="./menu.png" width="30%" alt="Choose a new game, Bluetooth or a live score sheet">
+  &nbsp;<img src="./bid.png" width="30%" alt="A Sochi auction with two bots">
+  &nbsp;<img src="./trick.png" width="30%" alt="The lesson explains why the ace of spades took the trick">
+</p>
+
+### At the table
+
+- **Learning the game?** Try the guided deal. See which cards you can play and why the winning card takes the trick.
+- **Playing solo?** Choose from five conventions and four bot levels. Replay a deal to try a different decision.
+- **Playing with friends?** Use Bluetooth nearby or score a face-to-face game. Online rooms for 2–6 players run on the Go server (`v0.3.0`) with a separate [test build](https://github.com/Vistokrat/server/blob/main/LINUX.md) configured with the server’s public certificate.
+
+### Architecture
+
+```text
+Mobile (Flutter / Dart + Kotlin)  ↔  Server (Go / Docker)  ↔  Engine (Rust / SQLite)
+```
+
+| Repository | CI | Start here to |
+| --- | --- | --- |
+| [Workspace](https://github.com/Vistokrat/workspace) | [![Integration](https://github.com/Vistokrat/workspace/actions/workflows/integration.yml/badge.svg)](https://github.com/Vistokrat/workspace/actions/workflows/integration.yml) | Clone a compatible set of all three components and run integration checks |
+| [Mobile](https://github.com/Vistokrat/mobile) | [![Mobile](https://github.com/Vistokrat/mobile/actions/workflows/mobile.yml/badge.svg)](https://github.com/Vistokrat/mobile/actions/workflows/mobile.yml) | Download the Android APK, build the Flutter client and test the UI |
+| [Engine](https://github.com/Vistokrat/engine) | [![Engine](https://github.com/Vistokrat/engine/actions/workflows/engine.yml/badge.svg)](https://github.com/Vistokrat/engine/actions/workflows/engine.yml) | Explore the Rust rules, bot decisions and scoring tests |
+| [Server](https://github.com/Vistokrat/server) | [![Server](https://github.com/Vistokrat/server/actions/workflows/server.yml/badge.svg)](https://github.com/Vistokrat/server/actions/workflows/server.yml) | Run the Go room server for 2–6 players in Docker |
