@@ -7,3 +7,4 @@ This repository holds the organization storefront and shared community guideline
 - Security reporting policy: [SECURITY.md](SECURITY.md)
 - Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 - Shared PR and issue templates live under `.github/`.
+- License: [GNU AGPL-3.0](LICENSE) (`AGPL-3.0-only`).
