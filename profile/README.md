@@ -35,3 +35,7 @@ Mobile (Flutter / Dart + Kotlin)  ↔  Server (Go / Docker)  ↔  Engine (Rust /
 | [Mobile](https://github.com/Vistokrat/mobile) | [![Mobile](https://github.com/Vistokrat/mobile/actions/workflows/mobile.yml/badge.svg)](https://github.com/Vistokrat/mobile/actions/workflows/mobile.yml) | Download the Android APK, build the Flutter client and test the UI |
 | [Engine](https://github.com/Vistokrat/engine) | [![Engine](https://github.com/Vistokrat/engine/actions/workflows/engine.yml/badge.svg)](https://github.com/Vistokrat/engine/actions/workflows/engine.yml) | Explore the Rust rules, bot decisions and scoring tests |
 | [Server](https://github.com/Vistokrat/server) | [![Server](https://github.com/Vistokrat/server/actions/workflows/server.yml/badge.svg)](https://github.com/Vistokrat/server/actions/workflows/server.yml) | Run the Go room server for 2–6 players in Docker |
+
+### License
+
+Source code across Vistokrat repositories is licensed under the [GNU Affero General Public License v3.0](https://github.com/Vistokrat/.github/blob/main/LICENSE) (`AGPL-3.0-only`). Third-party assets retain their own licenses: `Manrope` and `Lora` fonts under `SIL OFL-1.1`, and `Kenney Casino Audio 1.1` sound effects under `CC0-1.0`.
